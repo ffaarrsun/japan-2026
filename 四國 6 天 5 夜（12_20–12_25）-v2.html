@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>四國 6 天 5 夜（12/20–12/25）</title>
+<meta name="claude:search" content="四國小旅行手帳，日系繪本風格的 6 天 5 夜行程頁。含出發倒數、去回程航班卡片、依日期切換的每日時間軸（交通方式標籤、必去景點、Google 地圖連結）、可打勾的待辦、想買與行李清單，以及住宿資訊。路線涵蓋高松、四萬十、高知，以自駕與人孔蓋、龍馬護照集章為主題。類似旅遊手帳或旅行檢查表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --paper: #FFFCF6;
+  --ink: #3E3A39;
+  --muted: #6F6865;
+  --coral: #F2A497;
+  --yellow: #F6D27A;
+  --aqua: #A8D3E6;
+  --green: #B9DAA5;
+  --soft: #D9D2CB;
+  --navh: 64px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--paper);
+}
+h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+  border-radius: 0 0 22px 22px;
+}
+.nav-in { max-width: 640px; margin: 0 auto; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+.brand { flex: 0 0 auto; width: 34px; height: 34px; }
+.menu { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; }
+.menu::-webkit-scrollbar { display: none; }
+.menu button { flex: 0 0 auto; border: 3px solid transparent; background: transparent; border-radius: 999px; padding: 3px 13px; line-height: 1.5; }
+.menu button.on { background: var(--yellow); border-color: var(--ink); animation: pop .4s cubic-bezier(.34,1.56,.64,1); }
+
+main { max-width: 640px; margin: 0 auto; padding: 18px 14px 60px; }
+.sec { margin-top: 38px; scroll-margin-top: calc(var(--navh) + 12px); }
+#home { scroll-margin-top: calc(var(--navh) + 12px); }
+.sec-h { display: inline-flex; align-items: center; gap: 8px; border: 3px solid var(--ink); border-radius: 999px; padding: 2px 18px 2px 10px; font-size: 1.35rem; margin-bottom: 14px; }
+.sec-h svg { width: 30px; height: 30px; }
+.sec-h.c-aqua { background: var(--aqua); } .sec-h.c-coral { background: var(--coral); }
+.sec-h.c-green { background: var(--green); } .sec-h.c-yellow { background: var(--yellow); }
+
+.card { background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 14px 16px; margin-bottom: 14px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.card p { margin-bottom: 6px; }
+.card p:last-child { margin-bottom: 0; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+
+/* ---------- hero ---------- */
+.ill { border: 3px solid var(--ink); border-radius: 28px; overflow: hidden; background: var(--paper); }
+.ill svg { display: block; width: 100%; height: auto; }
+.hero-t { text-align: center; margin: 18px 0 14px; }
+.hero-t h1 { font-size: 2.2rem; line-height: 1.25; }
+.hero-t p { color: var(--muted); margin-top: 4px; }
+.cd { border: 3px solid var(--ink); border-radius: 26px; background: #fff; padding: 14px 14px 16px; text-align: center; }
+.cd-t { font-size: 1rem; margin-bottom: 10px; }
+.cd-b { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cdb { border: 3px solid var(--ink); border-radius: 20px; padding: 6px 4px 4px; }
+.cdb b { display: block; font-weight: 400; font-size: 2.2rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cdb span { font-size: .85rem; }
+.cdb:nth-child(1) { background: var(--coral); } .cdb:nth-child(2) { background: var(--yellow); } .cdb:nth-child(3) { background: var(--aqua); }
+.cd-m { margin-top: 10px; color: var(--muted); font-size: .92rem; }
+.cd.live .cd-b { display: none; }
+.cd.live .cd-big { display: block; }
+.cd-big { display: none; font-size: 1.5rem; line-height: 1.4; }
+
+.ill .cloud, .ill .plane, .ill .ferry { transform-box: fill-box; transform-origin: center; }
+.ill .rays { transform-box: fill-box; transform-origin: center; animation: spin 26s linear infinite; }
+.ill .c1 { animation: drift 9s ease-in-out infinite; }
+.ill .c2 { animation: drift 12s ease-in-out infinite reverse; }
+.ill .plane { animation: bob 3.2s ease-in-out infinite; }
+.ill .ferry { animation: bob 3.8s ease-in-out infinite -1s; }
+.ill .waves { animation: wave 4.5s linear infinite; }
+.ill .waves.w2 { animation-duration: 6s; animation-direction: reverse; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+@keyframes wave { to { transform: translateX(40px); } }
+@keyframes pop { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes pane { 0% { transform: translateY(14px) scale(.96); opacity: .3; } 60% { transform: translateY(-3px) scale(1.01); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes wig { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-6deg); } 95% { transform: rotate(6deg); } }
+@keyframes fly { from { left: 0; } to { left: calc(100% - 30px); } }
+
+/* ---------- flight ---------- */
+.pass { background: #fff; border: 3px solid var(--ink); border-radius: 24px; overflow: hidden; margin-bottom: 14px; }
+.pass-top { display: flex; justify-content: space-between; gap: 8px; padding: 6px 16px; border-bottom: 3px solid var(--ink); }
+.pass.go .pass-top { background: var(--aqua); } .pass.back .pass-top { background: var(--coral); }
+.pass-b { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 14px 16px 8px; }
+.ap b { display: block; font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.ap span { display: block; font-size: .85rem; color: var(--muted); }
+.ap .tm2 { font-size: 1.15rem; color: var(--ink); margin-top: 4px; }
+.ap.r { text-align: right; }
+.fl { position: relative; height: 34px; }
+.fl::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dashed var(--ink); }
+.fl svg { position: absolute; top: 2px; width: 30px; height: 30px; animation: fly 3.6s ease-in-out infinite alternate; }
+.pass-f { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 8px 16px 14px; font-size: .88rem; color: var(--muted); }
+.code { color: var(--ink); background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 0 12px; }
+
+/* ---------- itinerary ---------- */
+.chips { position: sticky; top: var(--navh); z-index: 40; display: flex; gap: 8px; overflow-x: auto; background: var(--paper); margin: 0 -14px; padding: 8px 14px 10px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; min-width: 74px; border: 3px solid var(--ink); background: #fff; border-radius: 20px; padding: 2px 10px; text-align: center; line-height: 1.35; }
+.chip b { display: block; font-weight: 400; font-size: 1.05rem; }
+.chip span { font-size: .75rem; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--yellow); animation: pop .45s cubic-bezier(.34,1.56,.64,1); }
+.chip[aria-pressed="true"] span { color: var(--ink); }
+.dayp.pane { animation: pane .5s cubic-bezier(.34,1.3,.64,1); }
+
+.banner { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 10px; height: 104px; padding: 0 10px 8px; border: 3px solid var(--ink); border-radius: 26px; overflow: hidden; margin: 6px 0 14px; }
+.banner.c-aqua { background: var(--aqua); } .banner.c-green { background: var(--green); }
+.banner.c-yellow { background: var(--yellow); } .banner.c-coral { background: var(--coral); }
+.banner .bi { width: 62px; height: 62px; animation: bob 3s ease-in-out infinite; }
+.banner .bi:nth-child(2) { animation-delay: -.8s; } .banner .bi:nth-child(3) { animation-delay: -1.6s; }
+.banner .bc { position: absolute; top: 8px; left: 14px; width: 56px; height: 34px; animation: drift 8s ease-in-out infinite; }
+.banner .bc.b2 { left: auto; right: 16px; top: 16px; width: 44px; height: 28px; animation-duration: 11s; animation-direction: reverse; }
+.dh h3 { font-size: 1.4rem; line-height: 1.35; }
+.dh p { color: var(--muted); font-size: .9rem; }
+.rt { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 6px; background: var(--green); border: 3px solid var(--ink); border-radius: 999px; padding: 3px 16px; text-decoration: none; font-size: .95rem; }
+.seg { display: inline-flex; background: #fff; border: 3px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 8px 0; max-width: 100%; }
+.seg button { border: 0; background: transparent; padding: 3px 16px; line-height: 1.6; }
+.seg button + button { border-left: 3px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--yellow); animation: pop .4s cubic-bezier(.34,1.56,.64,1); }
+.plan-h { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+
+.tl { list-style: none; margin: 14px 0 0; padding: 0; }
+.it { position: relative; padding: 0 0 14px 28px; }
+.it::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: -8px; border-left: 3px dashed var(--soft); }
+.it:last-child::before { display: none; }
+.it::after { content: ""; position: absolute; left: 1px; top: 10px; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+.it.is-must::after { background: var(--coral); }
+.ic { background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 8px 12px 10px; }
+.ic-h { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.tm { background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; font-size: .85rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.tg, .ty { display: inline-flex; align-items: center; gap: 3px; border: 2px solid var(--ink); border-radius: 999px; font-size: .75rem; line-height: 1.6; padding: 0 8px; background: #fff; }
+.tg .ti, .ty .ti { width: 16px; height: 16px; margin-left: -4px; }
+.tg-plane { background: var(--aqua); } .tg-bus { background: var(--yellow); } .tg-car { background: var(--coral); }
+.tg-ferry { background: var(--green); } .tg-tram { background: #fff; } .tg-walk { background: #fff; border-style: dashed; }
+.ty { color: var(--muted); }
+.must { display: inline-block; background: var(--coral); border: 2px solid var(--ink); border-radius: 999px; padding: 0 9px; font-size: .78rem; line-height: 1.6; animation: wig 3.4s ease-in-out infinite; }
+.ic-t { font-size: 1.05rem; line-height: 1.5; margin-top: 4px; }
+.ic-n { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.warn { margin-top: 8px; background: var(--yellow); border: 2px dashed var(--ink); border-radius: 14px; padding: 4px 10px; font-size: .88rem; line-height: 1.6; }
+.warn span { background: var(--coral); border: 2px solid var(--ink); border-radius: 999px; padding: 0 7px; margin-right: 6px; font-size: .75rem; }
+.pl { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.mp { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 0 9px; margin: 3px 4px 0 0; font-size: .78rem; line-height: 1.6; text-decoration: none; background: var(--paper); }
+
+/* ---------- lists ---------- */
+.lseg { margin-bottom: 14px; }
+.pgrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.pg { flex: 1 1 120px; height: 18px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.pg i { display: block; height: 100%; width: 0; background: var(--green); border-right: 3px solid var(--ink); transition: width .35s cubic-bezier(.34,1.3,.64,1); }
+.pg i[style*="width: 0%"] { border-right: 0; }
+.btn { border: 3px solid var(--ink); background: #fff; border-radius: 999px; padding: 1px 14px; font-size: .85rem; }
+.btn.armed { background: var(--coral); }
+.grp { margin-top: 20px; }
+.gh { display: inline-block; border: 3px solid var(--ink); border-radius: 999px; padding: 0 16px; font-size: 1.02rem; }
+.gh.c-coral { background: var(--coral); } .gh.c-yellow { background: var(--yellow); } .gh.c-aqua { background: var(--aqua); } .gh.c-green { background: var(--green); }
+.gsub { color: var(--muted); font-size: .85rem; margin: 2px 0 0 4px; }
+.row { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 10px 2px; border-bottom: 3px dotted var(--soft); cursor: pointer; }
+.row input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; left: 2px; top: 12px; }
+.bx { flex: 0 0 auto; width: 26px; height: 26px; border: 3px solid var(--ink); border-radius: 9px; background: #fff; display: grid; place-items: center; margin-top: 2px; }
+.bx svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: transform .25s cubic-bezier(.34,1.8,.64,1), opacity .15s; }
+.row input:checked + .bx { background: var(--green); }
+.row input:checked + .bx svg { opacity: 1; transform: scale(1); }
+.row input:focus-visible + .bx { outline: 3px solid var(--ink); outline-offset: 3px; }
+.tx { min-width: 0; }
+.nm { line-height: 1.5; }
+.nt { display: block; font-size: .87rem; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+.ws { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.row.done .nm { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+.pill { display: inline-block; font-size: .72rem; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; margin-left: 6px; line-height: 1.5; vertical-align: 2px; }
+.pill.new { background: var(--aqua); } .pill.adj { background: var(--yellow); }
+.wx { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.wx th, .wx td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-top: 3px dotted var(--soft); font-weight: 400; }
+.wx th { white-space: nowrap; }
+.wx tr:first-child th, .wx tr:first-child td { border-top: 0; }
+.layers { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; }
+.layers li { border: 2px solid var(--ink); border-radius: 999px; padding: 0 12px; font-size: .88rem; }
+.layers li:nth-child(1) { background: var(--coral); } .layers li:nth-child(2) { background: var(--yellow); }
+.layers li:nth-child(3) { background: var(--aqua); } .layers li:nth-child(4) { background: var(--green); }
+.notes { margin: 0; padding-left: 1.2rem; }
+.notes li { margin-bottom: 6px; }
+
+/* ---------- lodging ---------- */
+.lg { background: #fff; border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; margin-bottom: 14px; }
+.lg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 16px; border-bottom: 3px solid var(--ink); }
+.lg.c-aqua .lg-top { background: var(--aqua); } .lg.c-green .lg-top { background: var(--green); }
+.lg.c-yellow .lg-top { background: var(--yellow); } .lg.c-coral .lg-top { background: var(--coral); }
+.lg-b { padding: 10px 16px 12px; }
+.lg-n { font-size: 1.1rem; line-height: 1.45; }
+.lg-m { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.lg-m span { border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; font-size: .8rem; background: var(--paper); line-height: 1.6; }
+.lg-m span.meal { background: var(--yellow); }
+.foot { margin-top: 36px; text-align: center; color: var(--muted); font-size: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-plane" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 24 L4 11 L15 18 Z" fill="#F2A497"/><ellipse cx="24" cy="26" rx="19" ry="8" fill="#fff"/>
+      <path d="M22 30 L16 42 L28 42 L33 30 Z" fill="#F2A497"/><circle cx="31" cy="25" r="2.3" fill="#A8D3E6"/><circle cx="38" cy="25" r="2.3" fill="#A8D3E6"/></g></symbol>
+    <symbol id="i-bus" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="5" y="10" width="38" height="27" rx="7" fill="#F6D27A"/><rect x="9" y="15" width="12" height="9" rx="2" fill="#A8D3E6"/><rect x="27" y="15" width="12" height="9" rx="2" fill="#A8D3E6"/>
+      <path d="M5 30 H43" fill="none"/><circle cx="14" cy="38" r="4.5" fill="#fff"/><circle cx="34" cy="38" r="4.5" fill="#fff"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 34 V28 Q5 23 10 23 H13 L17 13 H31 L35 23 H38 Q43 23 43 28 V34 Z" fill="#F2A497"/><path d="M19 23 L21.5 17 H27.5 L30 23 Z" fill="#A8D3E6"/>
+      <circle cx="14" cy="36" r="5" fill="#fff"/><circle cx="34" cy="36" r="5" fill="#fff"/></g></symbol>
+    <symbol id="i-ferry" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 29 H44 L39 40 H9 Z" fill="#F2A497"/><rect x="13" y="19" width="22" height="10" rx="3" fill="#fff"/><rect x="27" y="9" width="7" height="10" rx="2" fill="#F6D27A"/>
+      <circle cx="19" cy="24" r="2.2" fill="#A8D3E6"/><circle cx="26" cy="24" r="2.2" fill="#A8D3E6"/><path d="M3 44.5 Q8 41.5 13 44.5 T23 44.5 T33 44.5 T43 44.5" fill="none"/></g></symbol>
+    <symbol id="i-boat" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 31 H43 Q40 40 32 40 H16 Q8 40 5 31 Z" fill="#F2A497"/><path d="M10 31 V23 Q24 8 38 23 V31 Z" fill="#B9DAA5"/><rect x="19" y="23" width="10" height="8" rx="2" fill="#fff"/>
+      <path d="M3 44.5 Q8 41.5 13 44.5 T23 44.5 T33 44.5 T43 44.5" fill="none"/></g></symbol>
+    <symbol id="i-tram" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="7" y="12" width="34" height="26" rx="7" fill="#B9DAA5"/><rect x="11" y="17" width="10" height="9" rx="2" fill="#A8D3E6"/><rect x="27" y="17" width="10" height="9" rx="2" fill="#A8D3E6"/>
+      <path d="M24 12 V6 M17 6 H31 M7 31 H41" fill="none"/><circle cx="15" cy="40" r="3.8" fill="#fff"/><circle cx="33" cy="40" r="3.8" fill="#fff"/></g></symbol>
+    <symbol id="i-udon" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 23 H43 Q43 41 24 41 Q5 41 5 23 Z" fill="#F2A497"/><path d="M8 23 Q9 12 18 15 Q24 8 31 14 Q41 12 40 23 Z" fill="#fff"/>
+      <circle cx="26" cy="15" r="4.5" fill="#F6D27A"/><path d="M34 9 L45 4 M37 12 L47 8" fill="none"/></g></symbol>
+    <symbol id="i-manhole" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="24" cy="24" r="19" fill="#F6D27A"/><circle cx="24" cy="24" r="12.5" fill="none" stroke-width="2.5"/><circle cx="24" cy="24" r="4" fill="#fff"/>
+      <circle cx="24" cy="14.5" r="1.8" fill="#3E3A39"/><circle cx="24" cy="33.5" r="1.8" fill="#3E3A39"/><circle cx="14.5" cy="24" r="1.8" fill="#3E3A39"/><circle cx="33.5" cy="24" r="1.8" fill="#3E3A39"/></g></symbol>
+    <symbol id="i-pine" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="21" y="30" width="6" height="15" rx="2" fill="#3E3A39"/><ellipse cx="24" cy="12" rx="9" ry="7" fill="#B9DAA5"/><ellipse cx="14" cy="24" rx="10" ry="7" fill="#B9DAA5"/><ellipse cx="34" cy="24" rx="10" ry="7" fill="#B9DAA5"/></g></symbol>
+    <symbol id="i-yuzu" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="24" cy="28" r="15" fill="#F6D27A"/><path d="M24 13 Q28 4 38 7 Q34 15 24 13 Z" fill="#B9DAA5"/><path d="M16 27 Q17 22 21 21" fill="none" stroke-width="2.5"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="35" cy="13" r="6" fill="#F6D27A"/><path d="M3 27 Q9 19 15 27 T27 27 T39 27 T45 27 V43 H3 Z" fill="#A8D3E6"/><path d="M3 35 Q9 29 15 35 T27 35 T39 35 T45 35" fill="none" stroke-width="2.5"/></g></symbol>
+    <symbol id="i-bag" viewBox="0 0 48 48"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="9" y="18" width="30" height="25" rx="6" fill="#F2A497"/><path d="M17 18 V14 Q24 5 31 14 V18" fill="none"/><circle cx="19" cy="29" r="2" fill="#3E3A39"/><circle cx="29" cy="29" r="2" fill="#3E3A39"/><path d="M21 34 Q24 37 27 34" fill="none" stroke-width="2.5"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 60 36"><path d="M3 32 Q0 17 14 17 Q18 5 32 9 Q44 3 49 16 Q59 17 57 32 Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <svg class="brand" aria-hidden="true"><use href="#i-manhole"/></svg>
+    <nav class="menu" aria-label="主選單">
+      <button type="button" data-t="home" class="on">首頁</button>
+      <button type="button" data-t="flight">航班</button>
+      <button type="button" data-t="itinerary">行程</button>
+      <button type="button" data-t="lists">清單</button>
+      <button type="button" data-t="lodging">住宿</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 360 232">
+        <g class="rays"><g stroke="#3E3A39" stroke-width="3" stroke-linecap="round">
+          <path d="M317 58H327M307.6 80.6L314.7 87.7M285 90V100M262.4 80.6L255.3 87.7M253 58H243M262.4 35.4L255.3 28.3M285 26V16M307.6 35.4L314.7 28.3"/></g></g>
+        <circle cx="285" cy="58" r="24" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+        <circle cx="277" cy="55" r="2.2" fill="#3E3A39"/><circle cx="293" cy="55" r="2.2" fill="#3E3A39"/>
+        <path d="M279 64 Q285 69 291 64" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="cloud c1"><use href="#i-cloud" x="20" y="36" width="62" height="38"/></g>
+        <g class="cloud c2"><use href="#i-cloud" x="170" y="14" width="48" height="29"/></g>
+        <!-- bridge -->
+        <g stroke="#3E3A39" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M178 160 H360" stroke-width="3"/>
+          <path d="M178 156 Q205 154 236 114 Q268 152 304 114 Q336 154 360 152" stroke-width="2.5"/>
+          <rect x="232" y="110" width="8" height="62" rx="2" fill="#F2A497" stroke-width="2.5"/>
+          <rect x="300" y="110" width="8" height="62" rx="2" fill="#F2A497" stroke-width="2.5"/>
+        </g>
+        <!-- sea -->
+        <path d="M-4 174 Q30 168 60 174 T120 174 T180 174 T240 174 T300 174 T364 174 V236 H-4 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+        <g class="waves" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M-40 192 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+        <g class="waves w2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M-30 212 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+        <!-- island -->
+        <path d="M-4 180 Q30 144 92 148 Q150 150 180 180 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+        <use href="#i-pine" x="36" y="96" width="66" height="66"/>
+        <use href="#i-pine" x="94" y="112" width="48" height="48"/>
+        <g class="ferry"><use href="#i-ferry" x="198" y="144" width="86" height="86"/></g>
+        <g class="plane">
+          <path d="M14 86 Q50 78 104 76" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <use href="#i-plane" x="104" y="44" width="72" height="72"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-t">
+      <h1>四國小旅行</h1>
+      <p>高松 → 四萬十 → 高知 → 高松</p>
+      <p>12/20（日）– 12/25（五）　6 天 5 夜</p>
+    </div>
+    <div class="cd" id="cd">
+      <p class="cd-t" id="cd-t">出發倒數</p>
+      <div class="cd-b">
+        <div class="cdb"><b id="cd-d">0</b><span>天</span></div>
+        <div class="cdb"><b id="cd-h">0</b><span>小時</span></div>
+        <div class="cdb"><b id="cd-m">0</b><span>分鐘</span></div>
+      </div>
+      <p class="cd-big" id="cd-big"></p>
+      <p class="cd-m" id="cd-msg"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="flight">
+    <h2 class="sec-h c-aqua"><svg aria-hidden="true"><use href="#i-plane"/></svg>航班</h2>
+    <div class="pass go">
+      <div class="pass-top"><span>去程　12/20（日）</span><span>華航 CI178</span></div>
+      <div class="pass-b">
+        <div class="ap"><b>TPE</b><span>桃園</span><span class="tm2">14:30</span></div>
+        <div class="fl" aria-hidden="true"><svg><use href="#i-plane"/></svg></div>
+        <div class="ap r"><b>TAK</b><span>高松</span><span class="tm2">17:55</span></div>
+      </div>
+      <div class="pass-f"><span>抵達後搭免費機場巴士到高松站</span></div>
+    </div>
+    <div class="pass back">
+      <div class="pass-top"><span>回程　12/25（五）</span><span>華航 CI179</span></div>
+      <div class="pass-b">
+        <div class="ap"><b>TAK</b><span>高松</span><span class="tm2">12:20</span></div>
+        <div class="fl" aria-hidden="true"><svg><use href="#i-plane"/></svg></div>
+        <div class="ap r"><b>TPE</b><span>桃園</span><span class="tm2">約 14:30</span></div>
+      </div>
+      <div class="pass-f"><span>抵台時間以電子機票為準。機場巴士 09:22 從高松站前出發</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="itinerary">
+    <h2 class="sec-h c-coral"><svg aria-hidden="true"><use href="#i-car"/></svg>每日行程</h2>
+    <div class="chips" id="chips" aria-label="選擇日期"></div>
+    <div class="dayp" id="dayp"></div>
+  </section>
+
+  <section class="sec" id="lists">
+    <h2 class="sec-h c-green"><svg aria-hidden="true"><use href="#i-bag"/></svg>清單</h2>
+    <div class="seg lseg" role="group" aria-label="清單種類">
+      <button type="button" data-p="todo" aria-pressed="true">待辦</button>
+      <button type="button" data-p="shop" aria-pressed="false">想買</button>
+      <button type="button" data-p="pack" aria-pressed="false">行李</button>
+    </div>
+
+    <div class="panel" id="panel-todo">
+      <div class="pgrow"><span class="small" id="todo-count"></span><div class="pg" aria-hidden="true"><i id="todo-bar"></i></div><button class="btn" id="todo-reset" type="button">全部取消勾選</button></div>
+      <div id="todo-list"></div>
+    </div>
+
+    <div class="panel" id="panel-shop" hidden>
+      <div class="card">
+        <h3>第 4 天（12/23）購物動線</h3>
+        <ul class="notes small" id="shopflow"></ul>
+      </div>
+      <div class="card">
+        <h3>退稅新制</h3>
+        <p class="small">日本從 2026/11/1 起改成先付含稅價，離境時在機場海關確認後才退款。表格裡的「滿 5,500 日圓」可當成含稅門檻的粗估（未稅 5,000 日圓）。</p>
+        <p class="small">託運行李前就要完成確認，要退稅的商品放在隨手拿得到的地方，並預留排隊時間。</p>
+        <p class="small muted">含肉類、蛋類的伴手禮，帶回台灣可能不能入境，買之前先看包裝與規定。</p>
+      </div>
+      <div class="pgrow"><span class="small" id="shop-count"></span><div class="pg" aria-hidden="true"><i id="shop-bar"></i></div><button class="btn" id="shop-reset" type="button">全部取消勾選</button></div>
+      <div id="shop-list"></div>
+    </div>
+
+    <div class="panel" id="panel-pack" hidden>
+      <div class="card">
+        <h3>12 月下旬的天氣概況</h3>
+        <table class="wx">
+          <tr><th>高松</th><td>白天約 10–12°C，早晚約 3–6°C。海風與渡輪甲板更冷。</td></tr>
+          <tr><th>四萬十</th><td>白天約 13–15°C，清晨約 0–3°C。盆地早晚冷，河上風大。</td></tr>
+          <tr><th>高知、桂濱</th><td>白天約 13–15°C，早晚約 3–5°C。桂濱海風大。</td></tr>
+          <tr><th>大豐、本山</th><td>山區比平地再低幾度，清晨可能結冰。12/23 早上開車要注意。</td></tr>
+        </table>
+        <ul class="layers" aria-label="穿法"><li>發熱衣</li><li>長袖</li><li>輕羽絨</li><li>防風外套</li></ul>
+        <p class="small muted" style="margin-top:8px">以上為概略氣溫，出發前一週再看實際預報。12/20 從台灣出發當天偏暖，外套手提比較不會熱。</p>
+      </div>
+      <div class="card">
+        <h3>入境與安檢提醒</h3>
+        <ul class="notes small">
+          <li>肉類及其加工品、水果、蔬菜、植物不能帶入日本，備零食請避開含肉製品。</li>
+          <li>液體每瓶 100 ml 以下並裝進透明夾鏈袋，行動電源只能手提，刀片式刮鬍刀放託運。</li>
+          <li>藥品以個人用量為限並保留原包裝。含偽麻黃鹼或可待因的感冒藥，日本管制很嚴，先查規定或乾脆不帶。</li>
+          <li>日本電壓 100V，插頭形狀與台灣相同，不用帶轉接頭。</li>
+          <li>日本買得到、可以不從台灣帶：暖暖包、口罩、折疊傘、保濕乳液。</li>
+          <li>你的做法「大行李箱裝小行李箱」很適合這趟，回程可以裝戰利品。</li>
+        </ul>
+      </div>
+      <div class="pgrow"><span class="small" id="pack-count"></span><div class="pg" aria-hidden="true"><i id="pack-bar"></i></div><button class="btn" id="pack-reset" type="button">全部取消勾選</button></div>
+      <div class="seg" role="group" aria-label="篩選" id="pack-filter">
+        <button type="button" data-f="all" aria-pressed="true">全部</button>
+        <button type="button" data-f="changed" aria-pressed="false">新增與調整</button>
+        <button type="button" data-f="todo" aria-pressed="false">還沒打包</button>
+      </div>
+      <p class="small muted" id="pack-summary"></p>
+      <div id="pack-list"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="lodging">
+    <h2 class="sec-h c-yellow"><svg aria-hidden="true"><use href="#i-yuzu"/></svg>住宿</h2>
+    <div id="lodge-list"></div>
+  </section>
+
+  <p class="foot">勾選狀態只存在這個瀏覽器裡，換手機或清除瀏覽資料就會消失。</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var DAYS = [
+    { n: 1, date: "12/20", iso: "2026-12-20", wd: "日", city: "高松", title: "抵達高松", sub: "住 JR飯店 Clement 高松", items: [
+      { t: "12:00", k: "move", h: "出發前往桃園機場" },
+      { t: "14:30", k: "move", h: "桃園 → 高松（華航 CI178）", tr: ["plane"], q: "高松空港", n: "17:55 抵達。導航用 Mapcode：", l: ["https://japanmapcode.com/zh-TW", "日本 Mapcode 查詢"] },
+      { t: "18:30", k: "move", h: "搭高松免費機場巴士到高松站（約 19:15 到）", tr: ["bus"], q: "高松駅", n: "拿機票到一樓觀光案內所（Info Center），換乘車券，內含機場巴士、栗林公園、小豆島票。" },
+      { t: "19:20", k: "stay", h: "JR飯店 Clement 高松 Check-in", tr: ["walk"], q: "JRホテルクレメント高松", n: "高松站旁，步行即達。先放行李，車站周邊有沼王蓋章點。" },
+      { t: "19:40", k: "eat", h: "晚餐三選一", ms: [["一鶴 高松店", "一鶴 高松店"], ["えん家", "讃岐うどん えん家 高松"], ["郷屋敷", "郷屋敷 サンポート高松店"]], n: "一鶴 高松店（骨付鳥始祖，11:00–23:00）。讚岐烏龍麵 えん家（10:00–22:00，雞天婦羅）。郷屋敷 Sunport 高松店（17:00–20:30，LO 20:00，瀨戶內海鮮烏龍麵會席）。", w: "寄鳥味鳥週日固定公休，所以改推這三家。" },
+      { t: "20:45", k: "shop", h: "高松站周邊散步，或逛唐吉訶德", tr: ["walk"], q: "ドン・キホーテ 高松", n: "大創已移到第 4 天 YouMe Town，因為首日抵達太晚，趕不上 20:00 打烊。唐吉訶德體力夠可以先逛，也可留到第 5 天。" },
+      { t: "晚上", k: "stay", h: "早點休息", n: "明天 08:00 取車出發。" }
+    ]},
+    { n: 2, date: "12/21", iso: "2026-12-21", wd: "一", city: "高松 → 四萬十", title: "自駕往四萬十", sub: "日出 07:08，日落 17:06。住 Hotel Sun River Shimanto", items: [
+      { t: "07:00", k: "eat", h: "飯店自助早餐", n: "吃飽再上路，今天要開約 243 km。" },
+      { t: "08:00", k: "move", h: "高松站前取車，往四萬十出發", tr: ["car"], q: "高松駅", n: "純車程約 3 小時 50 分。每個停靠點抓 20 分鐘，午餐抓 50 分鐘。" },
+      { t: "沿途", k: "hole", h: "伊野站（Ino Station）人孔蓋", q: "伊野駅" },
+      { t: "沿途", k: "hole", h: "日下站（Kusaka Station）人孔蓋", q: "日下駅" },
+      { t: "沿途", k: "stamp", h: "Muranoeki Hidaka 休息站蓋章", q: "むらの駅ひだか" },
+      { t: "午餐", k: "hole", h: "まきのさんの道の駅・佐川", q: "まきのさんの道の駅・佐川", n: "吃午餐，並到服務台索取「龍馬護照申請明信片」。館內消費滿 500 日圓蓋第 1 章，順便找佐川休息站人孔蓋。" },
+      { t: "沿途", k: "hole", h: "須崎市觀光協會人孔蓋", q: "須崎市観光協会", n: "鍋燒拉麵的發源地。" },
+      { t: "15:00", k: "move", h: "抵達中村（四萬十市），前往屋形船碼頭", tr: ["car"], n: "預估 15:00–15:30 到。" },
+      { t: "16:00", k: "spot", h: "四萬十川屋形船（Yakatabune Shimanto-no-Ao）", must: 1, q: "Yakatabune Shimanto-no-Ao", n: "購票搭船蓋第 2 章。之後出示藍或紅護照，乘船費 9 折。", w: "16:00 是末班船，需要先預約，15:30 前報到。" },
+      { t: "下船後", k: "hole", h: "中村站人孔蓋（Rental Bicycle，觀光案內所前）", q: "中村駅 四万十市", n: "日落 17:06，下船後要快拍。" },
+      { t: "18:30", k: "eat", h: "四萬十在地料理", ms: [["花ぜん", "郷土料理 花ぜん 四万十市"], ["たにぐち", "季節料理 たにぐち 四万十市"]], n: "郷土料理 花ぜん，或季節料理 たにぐち（營業至約 21:00）。想吃天然鰻魚飯、鹽烤香魚、川蝦天婦羅、土佐鰹魚半敲燒。" },
+      { t: "住宿", k: "stay", h: "Hotel Sun River Shimanto", q: "Hotel Sun River Shimanto", n: "入住時出示申請明信片蓋住宿章（算 2 章），累計 4 章，達藍護照門檻。" }
+    ]},
+    { n: 3, date: "12/22", iso: "2026-12-22", wd: "二", city: "四萬十 → 高知", title: "人孔蓋、桂濱、換藍護照", sub: "住 OMO7 Kochi by Hoshino Resorts", items: [
+      { t: "07:30", k: "eat", h: "飯店自助早餐，退房出發", tr: ["car"] },
+      { t: "沿途", k: "hole", h: "星ヶ丘公園ヒメノボタンの里人孔蓋", q: "星ヶ丘公園 ヒメノボタンの里" },
+      { t: "沿途", k: "stamp", h: "Jimanya Mihara 蓋章", q: "Jimanya Mihara", n: "三原村農產特產直銷處。" },
+      { t: "11:30", k: "hole", h: "道の駅 すくも（宿毛）人孔蓋與備用章", q: "道の駅 すくも サニーサイドパーク", n: "館內消費滿 500 日圓可蓋 1 個備用章。", w: "11:30 前要從宿毛出發走高速回高知（約 2.5 小時），才趕得上 14:00 到桂濱。柏島與足摺海洋館要再多 3 小時以上，今天建議略過。" },
+      { t: "回程", k: "hole", h: "土佐市役所人孔蓋", q: "土佐市役所", n: "回高知順路。宿毛到高知約 112 km，2 小時 20 分。" },
+      { t: "14:00", k: "eat", h: "桂濱「海のテラス」午餐，逛海灘", must: 1, q: "桂浜 海のテラス", n: "推薦桂浜美食館 神、うみさち貝類拉麵、マンテンノホシ焙茶雙色丼，單筆滿 500 日圓可蓋章。順便看坂本龍馬銅像。" },
+      { t: "14:45", k: "spot", h: "桂濱水族館（或牧野植物園擇一）", ms: [["桂濱水族館", "桂浜水族館"], ["牧野植物園", "高知県立牧野植物園"]], n: "09:00–17:00。入館蓋 1 章，出示藍或紅護照折 100 日圓。", w: "16:15 前要離開桂濱，才能在 18:00 前到高知站換護照。" },
+      { t: "16:45", k: "stamp", h: "換發藍色護照（JR 高知站南口 こうち旅広場）", must: 1, ms: [["こうち旅広場", "高知駅 こうち旅広場"], ["備案：こうち観光ナビ", "こうち観光ナビ・ツーリストセンター"]], n: "帶 Day 2 的申請明信片去換，窗口營業到 18:00。備案：帶屋町的 こうち観光ナビ・ツーリストセンター（到 20:30）。", w: "一定要在入住 OMO7 之前換好，晚上的住宿章才能蓋進藍護照。" },
+      { t: "17:45", k: "stay", h: "OMO7 Kochi by Hoshino Resorts 入住", q: "OMO7高知 by 星野リゾート", n: "出示藍護照蓋住宿章（算 2 章）。升級紅護照必須包含 1 次高知縣內住宿章。", w: "車子還在手上，請先確認 OMO7 的停車方式。" },
+      { t: "18:30", k: "eat", h: "弘人市場晚餐", must: 1, q: "ひろめ市場", n: "明神丸藁燒鰹魚半敲燒、吉岡精肉店炸可樂餅、屋台餃子安兵衛。多數店單筆滿 500 日圓蓋 1 章。" },
+      { t: "20:00", k: "shop", h: "（可選）AEON MALL 高知", q: "イオンモール高知", n: "營業到 21:00，補採買生活雜貨。", w: "21:00 有表演，最晚 20:30 要離開。" },
+      { t: "21:00", k: "spot", h: "OMO7 夜來樂宴（よさこい）表演", q: "OMO7高知 by 星野リゾート", n: "在一樓大廳，免費欣賞。明早 07:00 自助早餐。" }
+    ]},
+    { n: 4, date: "12/23", iso: "2026-12-23", wd: "三", city: "高知 → 高松", title: "升級紅護照、回高松大採買", sub: "住 JR飯店 Clement 高松", items: [
+      { t: "07:00", k: "eat", h: "OMO7 早餐", n: "供餐 07:00–10:00，有鰹魚飯糰、炙燒料理、柚子甜點。" },
+      { t: "08:30", k: "stamp", h: "JR 高知站 こうち旅広場：升級紅護照，領沼王護照套", must: 1, q: "高知駅 こうち旅広場", n: "營業 08:30–18:00。先確認藍護照累計滿 6 章（OMO7 住宿 2 章，加上桂濱水族館、弘人市場、Tencosu、宿毛等消費章）。到南口龍馬護照交付窗口出示藍護照升級，並主動索取「沼王原創設計龍馬護照套」（2026/12/1 起限量 7,000 個，每人 1 個）。順便拍高知站人孔蓋與沼王彩繪電車周邊。" },
+      { t: "順路", k: "spot", h: "Tosaden Traffic Harimayabashi Service Center", q: "とさでん交通 はりまや橋サービスセンター", n: "沼王一日券。" },
+      { t: "10:00", k: "shop", h: "Tosa Select Shop Tencosu", q: "Tosa Select Shop Tencosu", n: "土佐高知選物店，10:00–19:00。單筆滿 500 日圓蓋章，買土佐伴手禮。原表寫 09:40 到，店 10:00 才開，可以從容一點。" },
+      { t: "10:30", k: "move", h: "開車北上回高松", tr: ["car"], n: "約 2 小時，沿途兩處人孔蓋。", w: "大豐、本山一帶清晨氣溫低，路面可能結冰。取車時請確認車子有冬季輪胎或防滑裝備。" },
+      { t: "沿途", k: "hole", h: "Yutorisuto Park Otoyo（大豐町）人孔蓋", q: "33.74906,133.68417", n: "座標 33°44′56.6412″N 133°41′2.9976″E。" },
+      { t: "沿途", k: "hole", h: "Montbell Outdoor Village Motoyama（本山町）人孔蓋", q: "モンベル アウトドアヴィレッジ本山", n: "同時是 mont-bell 旗艦複合店，可選購四國限定排汗 T 恤與風衣。" },
+      { t: "12:30", k: "eat", h: "午餐", n: "高速休息站輕食、大豐或本山的在地食堂，或到高松後在 YouMe Town 美食街吃。" },
+      { t: "下午", k: "spot", h: "讚岐南之里／綾川呆呆獸公園（ひだまり公園 あやがわ）", must: 1, q: "ひだまり公園 あやがわ", n: "呆呆獸溜滑梯，另有限定人孔蓋。" },
+      { t: "14:45", k: "shop", h: "YouMe Town 高松（10:00–21:00）", q: "ゆめタウン高松", n: "UNIQLO、大創（寶貝球透明展示盒）、GU、無印良品、藥妝（搭配 Sundrug 優惠券）、1F 超市。細項看「想買」頁。" },
+      { t: "17:30", k: "move", h: "高松站周邊還車，戰利品先送回 JR飯店 Clement", q: "高松駅", n: "原表註記最晚 19:00 還車。" },
+      { t: "18:10", k: "shop", h: "高松三越（10:00–19:00）", q: "高松三越", n: "19:00 打烊，所以排商店街第一站。地下美食街買甜點與伴手禮。" },
+      { t: "18:45", k: "shop", h: "香川寶可夢中心", must: 1, q: "ポケモンセンター 香川 丸亀町グリーン", n: "丸龜町 GREEN 西館 2F，10:00–20:00。" },
+      { t: "19:30", k: "shop", h: "駿河屋、JINS、mont-bell 高松店", ms: [["駿河屋", "駿河屋 高松瓦町FLAG店"], ["JINS", "JINS 高松丸亀町"], ["mont-bell", "モンベル 高松店"]], n: "三家都是 20:00 打烊。駿河屋（瓦町 FLAG 店）看二手遊戲與卡牌，JINS 驗光配鏡，mont-bell 補本山店缺的尺寸。", w: "30 分鐘跑三家太趕，JINS 最快也要約 30 分鐘取件。建議把 JINS 改到第 5 天，或三家只挑兩家。" },
+      { t: "20:00", k: "eat", h: "晚餐", n: "丸龜町商店街居酒屋、讚岐牛燒肉，或補吃一鶴骨付鳥（營業到 23:00）。" },
+      { t: "21:30", k: "shop", h: "超商甜點巡禮", n: "Lawson 生乳卷。7-ELEVEN OHAYO 焦糖烤布蕾冰淇淋、生巧克力。" },
+      { t: "住宿", k: "stay", h: "JR飯店 Clement 高松", q: "JRホテルクレメント高松", n: "連住第二晚。" }
+    ]},
+    { n: 5, date: "12/24", iso: "2026-12-24", wd: "四", city: "高松", title: "二選一：栗林公園，或小豆島", sub: "住 JR飯店 Clement 高松（未含早）", plans: {
+      A: { name: "方案 A：栗林公園與市區", desc: "冬季市區輕鬆散策，不受天候與船班影響。", items: [
+        { t: "07:00", k: "eat", h: "早餐：めりけんや烏龍麵（07:00 開門）或車站麵包咖啡", q: "めりけんや 高松" },
+        { t: "08:30", k: "spot", h: "栗林公園（搭琴電或巴士）", must: 1, tr: ["tram", "bus"], q: "栗林公園", n: "冬季開園 07:00–17:00，約逛 2–2.5 小時。南湖和船、掬月亭抹茶。" },
+        { t: "11:30", k: "eat", h: "讚岐烏龍麵名店午餐", ms: [["上原屋本店", "上原屋本店 讃岐うどん"], ["手打十段", "手打十段"]], n: "栗林公園周邊或市區，例如上原屋本店、手打十段。" },
+        { t: "下午", k: "shop", h: "高松市區慢遊與最後補採買", ms: [["丸龜町商店街", "高松丸亀町商店街"], ["高松三越", "高松三越"], ["YouMe Town", "ゆめタウン高松"], ["JINS", "JINS 高松丸亀町"], ["讚岐麺業 兵庫町本店", "讃岐麺業 兵庫町本店"]], n: "丸龜町商店街、高松三越、YouMe Town、JINS 配眼鏡、讚岐麺業 兵庫町本店。" },
+        { t: "晚餐", k: "eat", h: "讚岐牛燒肉，或瀨戶內海鮮居酒屋" },
+        { t: "住宿", k: "stay", h: "JR飯店 Clement 高松", q: "JRホテルクレメント高松", n: "走路回飯店休息。" }
+      ]},
+      B: { name: "方案 B：小豆島一日遊", desc: "先橄欖公園，再天使之路，依退潮時間排順序。", items: [
+        { t: "07:00", k: "eat", h: "早餐：站前めりけんや烏龍麵或車站麵包咖啡", q: "めりけんや 高松" },
+        { t: "08:02", k: "move", h: "高松港搭四國渡輪到小豆島土庄港（09:02 到）", tr: ["ferry"], ms: [["高松港", "高松港"], ["土庄港", "土庄港"]], n: "船程約 60 分，高松港步行可到。" },
+        { t: "09:30", k: "spot", h: "小豆島橄欖公園與午餐", must: 1, tr: ["bus"], q: "小豆島オリーブ公園", n: "搭橄欖巴士前往。借免費魔法掃帚拍照、看地中海風車、逛橄欖紀念館。午餐可吃橄欖牛漢堡排或手延素麵。" },
+        { t: "14:00", k: "spot", h: "天使之路（Angel Road）", must: 1, tr: ["bus"], q: "エンジェルロード 小豆島", n: "搭巴士到國際飯店站，步行約 5 分鐘。依你的表格，當天退潮時段約 14:18–20:18，下午去最合適。", w: "你的表格另一處寫「退潮前後約 2 小時可通行」，和 14:18–20:18 的寫法不一致。出發前請用小豆島觀光協會當日公布的通行時間再核對。" },
+        { t: "16:30", k: "move", h: "土庄港搭渡輪回高松（16:30 或 17:30 班）", tr: ["ferry"], ms: [["土庄港", "土庄港"], ["高松港", "高松港"]], n: "約 17:30 或 18:30 抵達。冬季高速艇末班 17:50，渡輪末班 20:10。" },
+        { t: "晚上", k: "eat", h: "晚餐：讚岐牛燒肉或瀨戶內居酒屋" },
+        { t: "住宿", k: "stay", h: "JR飯店 Clement 高松", q: "JRホテルクレメント高松" }
+      ]}
+    }},
+    { n: 6, date: "12/25", iso: "2026-12-25", wd: "五", city: "高松 → 台灣", title: "回家", sub: "高松站 → 高松機場 → 桃園", items: [
+      { t: "08:00", k: "eat", h: "早餐，整理行李退房", n: "站前便利商店飯糰咖啡，或めりけんや烏龍麵。" },
+      { t: "09:22", k: "move", h: "高松站前搭免費機場巴士（10:14 到機場）", tr: ["bus"], ms: [["高松站", "高松駅"], ["高松機場", "高松空港"]] },
+      { t: "10:45", k: "eat", h: "機場午餐", q: "さぬき麺業 高松空港店", n: "さぬき麺業 高松空港店，或吃機上餐。" },
+      { t: "託運前", k: "shop", h: "辦退稅（有買退稅商品的話）", n: "新制是離境時在機場海關確認後退款。", w: "要在託運行李之前完成。高松機場的辦理位置，到機場後先確認。" },
+      { t: "12:20", k: "move", h: "高松 → 桃園（華航 CI179）", tr: ["plane"], q: "高松空港", n: "約 14:20–14:30 抵台，實際時間以電子機票為準。" }
+    ]}
+  ];
+
+
+  var SHOP = [
+    { g: "超商甜點", s: "第 4、5 天晚上回飯店前", items: [
+      { n: "Lawson 生乳卷（プレミアムロールケーキ）", q: "ローソン 高松駅前", w: "高松站前或飯店旁的 Lawson", nt: "經典鮮奶油生乳卷，回飯店前必買。" },
+      { n: "OHAYO 焦糖烤布蕾冰淇淋（原味或巧克力）", q: "セブン-イレブン 高松駅前", w: "飯店周邊 7-ELEVEN", nt: "焦糖酥脆加香濃牛乳冰淇淋。" },
+      { n: "Godiva 生巧克力", w: "飯店周邊 7-ELEVEN" },
+      { n: "焙茶或抹茶拿鐵鮮奶", w: "飯店周邊 7-ELEVEN" },
+      { n: "吉伊卡哇（Chiikawa）聯名資料夾", w: "飯店周邊 7-ELEVEN", nt: "限量聯名商品，晚上去可能已缺貨。" }
+    ]},
+    { g: "自駕路面店", s: "第 4 天午後，好停車", items: [
+      { n: "WORKMAN：防風保暖外套", ms: [["新田店","ワークマン 高松新田店"],["木太店","ワークマン 高松木太店"]], w: "高松新田店或木太店（07:00–20:00），13:30–14:30", nt: "CP 值高的防寒防風機能衣物。行程裡沒有排這個時段，要去的話得壓縮別的點。" },
+      { n: "WORKMAN：防風手套", w: "同上", nt: "前三天會冷，手套建議先自備薄款。" },
+      { n: "WORKMAN：戶外機能配件", w: "同上" },
+      { n: "BOOKOFF：二手書、Switch 與 PS 遊戲片、公仔模型", ms: [["郷東店","BOOKOFF 高松郷東店"],["中央店","BOOKOFF 高松中央店"]], w: "高松鄉東店（10:00–22:00）或高松中央店，13:30–14:30", nt: "大型中古連鎖，挖二手遊戲與公仔。" }
+    ]},
+    { g: "大型商場：YouMe Town 高松", s: "第 4 天 14:45–17:15，10:00–21:00 營業", items: [
+      { n: "GU：秋冬保暖休閒服、發熱衣配件", w: "2F" },
+      { n: "大創：寶貝球透明收藏展示盒、收納小物", w: "2F", nt: "從第 1 天移到這裡，時間比較從容。" },
+      { n: "無印良品：旅行收納袋、生活雜貨、即食點心", w: "1F" },
+      { n: "藥妝（品項還沒填）", w: "商場內藥妝店", nt: "可搭配 Sundrug 優惠券，連結在你的「刷卡折扣」分頁。" },
+      { n: "超市：日式飯友（ふりかけ）、衣物去漬液", w: "1F 食品超市" }
+    ]},
+    { g: "商店街與專賣店", s: "第 4 天晚上，多數 20:00 打烊", items: [
+      { n: "香川寶可夢中心：烏龍麵呆呆獸限定周邊、指偶、皮卡丘食玩、限定玩偶", q: "ポケモンセンター 香川 丸亀町グリーン", w: "丸龜町 GREEN 西館 2F（10:00–20:00），18:45–19:25", nt: "呆呆獸是香川的「烏龍麵大使」，必買在地限定。" },
+      { n: "JINS：快速驗光配鏡（抗藍光、近視太陽眼鏡）", q: "JINS 高松丸亀町", w: "丸龜町周邊 JINS（10:00–20:00），第 4 天 19:30 或第 5 天市區", nt: "最快約 30 分鐘取件。第 4 天晚上時間太緊，建議放第 5 天。" }
+    ]},
+    { g: "戶外用品：mont-bell", s: "第 4 天中午與晚上", items: [
+      { n: "輕量折疊傘", ms: [["本山店","モンベル アウトドアヴィレッジ本山"],["高松店","モンベル 高松店"]], w: "本山町旗艦店（中午）或高松店（瓦町 FLAG 旁，19:30–20:00）" },
+      { n: "EX 極輕羽絨衣", w: "同上" },
+      { n: "耐磨隨身錢包", w: "同上" },
+      { n: "wickron 快乾排汗 T 恤（四國限定圖樣）", w: "本山店選購", nt: "缺碼缺色的話，晚上到高松店補齊。" },
+      { n: "防風風衣", w: "同上" }
+    ]}
+  ];
+
+  var SHOPFLOW = [
+    "13:30–14:30　WORKMAN、BOOKOFF（行程未排入，目前和呆呆獸公園重疊）",
+    "14:45–17:15　YouMe Town 高松",
+    "17:30　還車，東西先放回飯店",
+    "18:10　高松三越（19:00 打烊）",
+    "18:45　香川寶可夢中心（20:00 打烊）",
+    "19:30　mont-bell 高松店、JINS（20:00 打烊，時間最緊）",
+    "21:30　超商甜點"
+  ];
+
+  /* ---------- 資料：行李 ---------- */
+  /* tag: "" 原清單就有；"adj" 調整；"new" 新增 */
+  var PACK = [
+    { g: "隨身背包：證件與付款", items: [
+      { n: "護照＋電子機票", nt: "護照效期建議 6 個月以上。" },
+      { n: "台灣駕照正本＋日文譯本", tag: "new", nt: "日本不承認台灣核發的國際駕照，沒有譯本會租不到車。到任一監理站臨櫃辦，規費 NT$100，約 1 小時領件。駕照、譯本、護照三樣要一起帶。" },
+      { n: "Visit Japan Web 入境 QR Code", tag: "new", nt: "出發前填好並截圖，到機場不用現場填。" },
+      { n: "租車預約單、住宿確認單", tag: "adj", nt: "原清單只有住宿單。加上租車預約（12/21 取車、12/23 還車）。" },
+      { n: "錢包、信用卡", nt: "各卡優惠順序看「刷卡折扣」分頁。" },
+      { n: "日幣現金", tag: "adj", nt: "四萬十、山區休息站、市場和停車場常只收現金。多備千圓鈔和 100 日圓硬幣。" },
+      { n: "西瓜卡", nt: "高松市區與超商可用。部分地方巴士、路面電車可能不通用，零錢備著。" }
+    ]},
+    { g: "隨身背包：電子與導航", items: [
+      { n: "手機＋eSIM", tag: "new", nt: "出發前先安裝，到日本再開啟。四萬十與山區訊號較弱，先存離線地圖與 Mapcode 截圖。" },
+      { n: "行動電源、充電線", nt: "行動電源只能手提，不能託運。機上使用依華航最新規定。" },
+      { n: "手機架＋車用充電器", tag: "new", nt: "租車不一定附，自備最穩。" },
+      { n: "耳機" }
+    ]},
+    { g: "隨身背包：小物", items: [
+      { n: "眼鏡（連同現有度數資料）", tag: "adj", nt: "想在 JINS 配鏡時可以直接拿度數用。" },
+      { n: "太陽眼鏡", tag: "new", nt: "冬天太陽角度低，開車容易眩光。有近視的話，也可以在 JINS 配近視太陽眼鏡。" },
+      { n: "折疊傘", tag: "adj", nt: "原清單是雨傘。折疊款好放，渡輪與海邊風大，也不心疼。想買 mont-bell 輕量款的話，可以先帶便宜的。" },
+      { n: "保暖毛帽", tag: "adj", nt: "原清單是帽子。冬天用針織毛帽更實用。" },
+      { n: "折疊環保袋", tag: "new", nt: "日本塑膠袋要錢，這趟採買量大。" },
+      { n: "手帕 ×2、衛生紙、乾洗手" },
+      { n: "護唇膏、護手霜", tag: "adj", nt: "原清單只有護唇膏，冬天加護手霜。" },
+      { n: "口罩（隨身 3 片）", nt: "其餘放託運。" },
+      { n: "水壺", nt: "過安檢前清空，過後再裝水。" },
+      { n: "餐具" },
+      { n: "鑰匙" },
+      { n: "娃娃" }
+    ]},
+    { g: "託運行李：衣物（氣溫約 0–14°C）", items: [
+      { n: "發熱衣 ×3", tag: "adj", nt: "原本 1 件。最內層，早晚冷的時候一定穿。" },
+      { n: "短袖（內衣）×2", tag: "adj", nt: "原本 3 件。減 1 件，把空間給發熱衣。" },
+      { n: "長袖（大學T、帽T）×3", tag: "adj", nt: "原本 2 件。其中 1 件選厚的，刷毛或針織。" },
+      { n: "發熱內搭褲 ×1–2", tag: "new", nt: "坐船、清晨站在室外會很冷，穿在長褲裡。" },
+      { n: "長褲：穿 1 帶 1", nt: "建議防風或厚一點的材質。" },
+      { n: "襪子 ×4、厚襪 ×1", tag: "adj", nt: "原本 3 雙。冬天腳冷，開車與走路都要好襪子。" },
+      { n: "睡褲（長）×1" },
+      { n: "防風外套", nt: "最外層，擋山區與海風。" },
+      { n: "輕羽絨衣", nt: "疊穿順序：發熱衣、長袖、羽絨、防風外套。台北出發當天偏暖，外套手提。" },
+      { n: "小毛巾", tag: "adj", nt: "原清單是毛巾。飯店有大毛巾，帶小的擦手擦汗就好。" },
+      { n: "口罩 ×10" },
+      { n: "髒衣袋" },
+      { n: "好走又防滑的鞋（穿在腳上）", tag: "new", nt: "要走人孔蓋、市場、渡輪甲板。鞋底要防滑，防水更好。" }
+    ]},
+    { g: "託運行李：保暖配件", items: [
+      { n: "圍巾或脖圍", tag: "new", nt: "屋形船、桂濱海邊、早晨的山區都用得到。" },
+      { n: "薄手套", tag: "new", nt: "WORKMAN 的防風手套要第 4 天才買得到，前三天先自備。" },
+      { n: "暖暖包", tag: "new", nt: "大創、藥妝店都有，12/20 晚上在高松站周邊買即可，不急著從台灣帶。" }
+    ]},
+    { g: "託運行李：盥洗與保養", items: [
+      { n: "牙刷、牙膏、梳子、刮鬍刀", nt: "飯店多半提供牙刷，可以只帶牙膏。刀片式刮鬍刀放託運。" },
+      { n: "乳液、保濕霜", tag: "new", nt: "冬天乾燥，加上飯店暖氣，皮膚會更乾。" }
+    ]},
+    { g: "藥品", items: [
+      { n: "個人常備藥、OK 繃", tag: "new", nt: "感冒、止痛、腸胃、過敏藥，保留原包裝，以個人用量為限。含偽麻黃鹼或可待因的藥，日本管制很嚴，先查規定或不要帶。" },
+      { n: "暈車藥", tag: "new", nt: "四萬十、高知、本山一帶山路彎多。" }
+    ]}
+  ];
+
+
+  var TODO = [
+    { g: "出發前", items: [
+      { n: "保險", d: 1 },
+      { n: "機場接送" },
+      { n: "辦台灣駕照日文譯本", tag: "new", nt: "到任一監理站臨櫃辦，規費 NT$100，約 1 小時。駕照、譯本、護照三樣要一起帶。" },
+      { n: "填 Visit Japan Web 並截圖", tag: "new" },
+      { n: "預約四萬十屋形船（12/21 16:00 末班）", tag: "new", nt: "15:30 前要報到。", q: "Yakatabune Shimanto-no-Ao" },
+      { n: "確認 OMO7 的停車方式", tag: "new", nt: "12/22 住這一晚，車子還在手上。", q: "OMO7高知 by 星野リゾート" },
+      { n: "確認租車有冬季輪胎或防滑裝備", tag: "new", nt: "12/23 早上要走大豐、本山山區。" },
+      { n: "安裝 eSIM", tag: "new" },
+      { n: "決定第 5 天走方案 A 還是 B", tag: "new", nt: "方案 B 要看小豆島當天的通行時間。" }
+    ]}
+  ];
+
+  var LODGE = [
+    { d: "12/20（日）", n: "JR飯店 Clement 高松", q: "JRホテルクレメント高松", room: "標準雙床房", via: "一休", meal: "含早", c: "aqua", note: "高松站旁，步行即達。先放行李。" },
+    { d: "12/21（一）", n: "Hotel Sun River Shimanto", q: "Hotel Sun River Shimanto", room: "雙床間", via: "Booking", meal: "含早", c: "green", note: "入住時出示申請明信片蓋住宿章（算 2 章）。" },
+    { d: "12/22（二）", n: "OMO7 Kochi by Hoshino Resorts", q: "OMO7高知 by 星野リゾート", room: "UTAGE 大床客房 ×2", via: "星野官網", meal: "含早", c: "yellow", note: "先換好藍護照再入住。21:00 大廳有夜來樂宴表演。車子的停車方式要先確認。" },
+    { d: "12/23（三）", n: "JR飯店 Clement 高松", q: "JRホテルクレメント高松", room: "標準雙床房", via: "一休", meal: "", c: "coral", note: "還車後戰利品先送回來。連住 12/23、12/24 兩晚。" },
+    { d: "12/24（四）", n: "JR飯店 Clement 高松", q: "JRホテルクレメント高松", room: "標準雙床房", via: "一休", meal: "未含早", c: "aqua", note: "早餐可到站前めりけんや烏龍麵。" }
+  ];
+
+  var ROUTES = {
+    1: { o: '高松空港', d: 'JRホテルクレメント高松', m: 'transit' },
+    2: { o: '高松駅', w: ['伊野駅', '日下駅', 'まきのさんの道の駅・佐川', '須崎市観光協会', 'Yakatabune Shimanto-no-Ao', '中村駅 四万十市'], d: 'Hotel Sun River Shimanto', m: 'driving' },
+    3: { o: 'Hotel Sun River Shimanto', w: ['星ヶ丘公園 ヒメノボタンの里', 'Jimanya Mihara', '道の駅 すくも サニーサイドパーク', '土佐市役所', '桂浜水族館', '高知駅 こうち旅広場'], d: 'OMO7高知 by 星野リゾート', m: 'driving' },
+    4: { o: 'OMO7高知 by 星野リゾート', w: ['高知駅 こうち旅広場', 'Tosa Select Shop Tencosu', '33.74906,133.68417', 'モンベル アウトドアヴィレッジ本山', 'ひだまり公園 あやがわ', 'ゆめタウン高松'], d: '高松駅', m: 'driving' },
+    '5A': { o: 'JRホテルクレメント高松', w: ['栗林公園'], d: 'JRホテルクレメント高松', m: 'transit' },
+    '5B': { o: '土庄港', w: ['小豆島オリーブ公園'], d: 'エンジェルロード 小豆島', m: 'transit' },
+    6: { o: '高松駅', d: '高松空港', m: 'transit' }
+  };
+
+  var TRL = { plane: '飛機', bus: '巴士', car: '自駕', ferry: '渡輪', tram: '電車', walk: '步行' };
+  var TRI = { plane: 'plane', bus: 'bus', car: 'car', ferry: 'ferry', tram: 'tram' };
+  var TY = { hole: ['人孔蓋', 'manhole'], stamp: ['蓋章', ''], eat: ['用餐', 'udon'], spot: ['景點', ''], shop: ['購物', 'bag'], stay: ['住宿', ''] };
+  var BAN = [
+    { c: 'aqua', i: ['plane', 'udon'] },
+    { c: 'green', i: ['car', 'manhole', 'boat'] },
+    { c: 'yellow', i: ['wave', 'yuzu', 'tram'] },
+    { c: 'coral', i: ['car', 'bag', 'manhole'] },
+    { c: 'aqua', i: ['pine', 'ferry'] },
+    { c: 'green', i: ['udon', 'plane'] }
+  ];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function loadState(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
+  function saveState(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { /* 無法儲存時仍可使用 */ } }
+
+  function placeUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+  function dirUrl(r) {
+    var u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(r.o) + '&destination=' + encodeURIComponent(r.d) + '&travelmode=' + (r.m || 'driving');
+    if (r.w && r.w.length) u += '&waypoints=' + encodeURIComponent(r.w.join('|'));
+    return u;
+  }
+  function linkText(t, it) { return it.q ? '<a class="pl" href="' + placeUrl(it.q) + '" target="_blank" rel="noopener">' + t + '</a>' : t; }
+  function mapLinks(it) {
+    var s = '';
+    if (it.ms) it.ms.forEach(function (m) { s += '<a class="mp" href="' + placeUrl(m[1]) + '" target="_blank" rel="noopener">' + m[0] + '</a>'; });
+    return s;
+  }
+  function routeBtn(r, label) { return '<a class="rt" href="' + dirUrl(r) + '" target="_blank" rel="noopener">' + label + '</a>'; }
+  function ico(id, cls) { return '<svg class="' + cls + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
+
+  /* ---------- 行程 ---------- */
+  function itemHtml(it) {
+    var tags = '';
+    (it.tr || []).forEach(function (k) {
+      tags += '<span class="tg tg-' + k + '">' + (TRI[k] ? ico(TRI[k], 'ti') : '') + TRL[k] + '</span>';
+    });
+    if (it.k !== 'move') {
+      var ty = TY[it.k];
+      tags += '<span class="ty">' + (ty[1] ? ico(ty[1], 'ti') : '') + ty[0] + '</span>';
+    }
+    var s = '<li class="it' + (it.must ? ' is-must' : '') + '"><div class="ic"><div class="ic-h"><span class="tm">' + it.t + '</span>' + tags + (it.must ? '<span class="must">★ 必去</span>' : '') + '</div>';
+    s += '<p class="ic-t">' + linkText(it.h, it) + '</p>';
+    var ms = mapLinks(it);
+    if (ms) s += '<p>' + ms + '</p>';
+    if (it.n || it.l) {
+      s += '<p class="ic-n">' + (it.n || '');
+      if (it.l) s += ' <a class="pl" href="' + it.l[0] + '" target="_blank" rel="noopener">' + it.l[1] + '</a>';
+      s += '</p>';
+    }
+    if (it.w) s += '<p class="warn"><span>注意</span>' + it.w + '</p>';
+    return s + '</div></li>';
+  }
+
+  var cur = 1;
+  function renderDay(n, animate) {
+    cur = n;
+    var d = DAYS[n - 1], b = BAN[n - 1];
+    var h = '<div class="banner c-' + b.c + '" aria-hidden="true">' +
+      ico('cloud', 'bc') + ico('cloud', 'bc b2') +
+      b.i.map(function (x) { return ico(x, 'bi'); }).join('') + '</div>';
+    h += '<div class="dh"><h3>' + d.title + '</h3><p>' + d.date + '（' + d.wd + '）' + d.city + '。' + d.sub + '</p></div>';
+    if (d.plans) {
+      h += '<div class="seg" role="group" aria-label="第 5 天方案"><button type="button" data-plan="A" aria-pressed="true">方案 A</button><button type="button" data-plan="B" aria-pressed="false">方案 B</button></div>';
+      ['A', 'B'].forEach(function (k) {
+        var p = d.plans[k];
+        h += '<div class="plan" data-plan="' + k + '"' + (k === 'B' ? ' hidden' : '') + '><p class="plan-h"><b style="font-weight:400">' + p.name + '</b>　' + p.desc + '</p>' +
+          routeBtn(ROUTES['5' + k], k === 'A' ? '在 Google 地圖看市區路線' : '在 Google 地圖看小豆島點位') +
+          '<ul class="tl">' + p.items.map(itemHtml).join('') + '</ul></div>';
+      });
+    } else {
+      h += routeBtn(ROUTES[n], (n === 1 || n === 6) ? '在 Google 地圖看交通路線' : '在 Google 地圖看當天路線');
+      h += '<ul class="tl">' + d.items.map(itemHtml).join('') + '</ul>';
+    }
+    var box = $('#dayp');
+    box.innerHTML = h;
+    box.classList.remove('pane');
+    if (animate) { void box.offsetWidth; box.classList.add('pane'); }
+    $$('.seg button[data-plan]', box).forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var k = bt.getAttribute('data-plan');
+        $$('.seg button[data-plan]', box).forEach(function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+        $$('.plan', box).forEach(function (p) { p.hidden = p.getAttribute('data-plan') !== k; });
+      });
+    });
+    $$('#chips .chip').forEach(function (c) {
+      c.setAttribute('aria-pressed', Number(c.getAttribute('data-d')) === n ? 'true' : 'false');
+    });
+    var on = $('#chips .chip[aria-pressed="true"]');
+    if (on) $('#chips').scrollTo({ left: on.offsetLeft - $('#chips').clientWidth / 2 + on.clientWidth / 2, behavior: 'auto' });
+  }
+
+  function renderChips() {
+    $('#chips').innerHTML = DAYS.map(function (d) {
+      return '<button class="chip" type="button" data-d="' + d.n + '" aria-pressed="false"><b>' + d.date + '</b><span>' + d.wd + '　' + d.city.split(' → ').pop() + '</span></button>';
+    }).join('');
+    $$('#chips .chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var n = Number(c.getAttribute('data-d'));
+        if (n === cur) return;
+        renderDay(n, true);
+        var top = $('#itinerary').getBoundingClientRect().top;
+        if (top < 0) $('#itinerary').scrollIntoView({ block: 'start' });
+      });
+    });
+  }
+
+  /* ---------- 清單 ---------- */
+  function buildChecklist(o) {
+    var state = loadState(o.key), root = $(o.root), html = '', CL = ['coral', 'yellow', 'aqua', 'green'];
+    o.groups.forEach(function (g, gi) {
+      html += '<div class="grp"><h4 class="gh c-' + CL[gi % 4] + '">' + g.g + '</h4>' + (g.s ? '<p class="gsub">' + g.s + '</p>' : '');
+      g.items.forEach(function (it, ii) {
+        var id = o.prefix + gi + '-' + ii, tag = it.tag || '', def = it.d ? 1 : 0;
+        var done = state[id] === undefined ? !!def : !!state[id];
+        html += '<label class="row' + (done ? ' done' : '') + '" data-id="' + id + '" data-tag="' + tag + '" data-def="' + def + '">' +
+          '<input type="checkbox"' + (done ? ' checked' : '') + '><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-10.5"/></svg></span>' +
+          '<span class="tx"><span class="nm">' + linkText(it.n, it) + (tag === 'new' ? '<span class="pill new">新增</span>' : (tag === 'adj' ? '<span class="pill adj">調整</span>' : '')) + '</span>' +
+          (it.w ? '<span class="ws">' + it.w + '</span>' : '') +
+          (it.ms ? '<span class="ws">' + mapLinks(it) + '</span>' : '') +
+          (it.nt ? '<span class="nt">' + it.nt + '</span>' : '') + '</span></label>';
+      });
+      html += '</div>';
+    });
+    root.innerHTML = html;
+    var rows = $$('.row', root), filter = 'all';
+    function isDone(r) { var v = state[r.getAttribute('data-id')]; return v === undefined ? r.getAttribute('data-def') === '1' : !!v; }
+    function update() {
+      var n = 0;
+      rows.forEach(function (r) { if (isDone(r)) n++; });
+      $(o.count).textContent = o.label + ' ' + n + ' / ' + rows.length;
+      $(o.bar).style.width = (rows.length ? n / rows.length * 100 : 0) + '%';
+      rows.forEach(function (r) {
+        var tag = r.getAttribute('data-tag'), show = true;
+        if (filter === 'changed') show = tag === 'new' || tag === 'adj';
+        if (filter === 'todo') show = !isDone(r);
+        r.hidden = !show;
+      });
+      $$('.grp', root).forEach(function (g) { g.hidden = $$('.row', g).every(function (r) { return r.hidden; }); });
+    }
+    rows.forEach(function (r) {
+      $('input', r).addEventListener('change', function (e) {
+        state[r.getAttribute('data-id')] = e.target.checked ? 1 : 0;
+        r.classList.toggle('done', e.target.checked);
+        saveState(o.key, state);
+        update();
+      });
+    });
+    var rb = $(o.reset), armed = false, timer = null;
+    rb.addEventListener('click', function () {
+      if (!armed) {
+        armed = true; rb.textContent = '再按一次確認'; rb.classList.add('armed');
+        timer = setTimeout(function () { armed = false; rb.textContent = '全部取消勾選'; rb.classList.remove('armed'); }, 3000);
+        return;
+      }
+      clearTimeout(timer); armed = false; rb.textContent = '全部取消勾選'; rb.classList.remove('armed');
+      rows.forEach(function (r) { state[r.getAttribute('data-id')] = 0; r.classList.remove('done'); $('input', r).checked = false; });
+      saveState(o.key, state);
+      update();
+    });
+    update();
+    return { setFilter: function (f) { filter = f; update(); } };
+  }
+
+  function renderLodging() {
+    $('#lodge-list').innerHTML = LODGE.map(function (l) {
+      return '<div class="lg c-' + l.c + '"><div class="lg-top"><span>' + l.d + '</span>' + (l.meal ? '<span class="small">' + l.meal + '</span>' : '') + '</div>' +
+        '<div class="lg-b"><p class="lg-n"><a class="pl" href="' + placeUrl(l.q) + '" target="_blank" rel="noopener">' + l.n + '</a></p>' +
+        '<div class="lg-m"><span>' + l.room + '</span><span>' + l.via + '</span></div>' +
+        (l.note ? '<p class="small muted" style="margin-top:8px">' + l.note + '</p>' : '') + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- 倒數 ---------- */
+  var DEPART = new Date('2026-12-20T14:30:00+08:00'), BACK = new Date('2026-12-25T14:30:00+08:00');
+  function isoToday() {
+    var n = new Date();
+    return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+  }
+  function tick() {
+    var now = new Date(), cd = $('#cd');
+    if (now < DEPART) {
+      var ms = DEPART - now;
+      $('#cd-d').textContent = Math.floor(ms / 864e5);
+      $('#cd-h').textContent = Math.floor(ms % 864e5 / 36e5);
+      $('#cd-m').textContent = Math.floor(ms % 36e5 / 6e4);
+      cd.classList.remove('live');
+      $('#cd-t').textContent = '出發倒數';
+      $('#cd-msg').textContent = '12/20（日）14:30 桃園起飛';
+    } else if (now < BACK) {
+      var iso = isoToday(), dn = 0;
+      DAYS.forEach(function (d) { if (d.iso === iso) dn = d.n; });
+      cd.classList.add('live');
+      $('#cd-t').textContent = '旅行進行中';
+      $('#cd-big').textContent = dn ? '今天是第 ' + dn + ' 天' : '玩得開心';
+      $('#cd-msg').textContent = '點上方「行程」看今天要去哪';
+    } else {
+      cd.classList.add('live');
+      $('#cd-t').textContent = '旅行結束';
+      $('#cd-big').textContent = '平安回家，辛苦了';
+      $('#cd-msg').textContent = '';
+    }
+  }
+
+  /* ---------- 選單 ---------- */
+  var SECS = ['home', 'flight', 'itinerary', 'lists', 'lodging'];
+  function measure() {
+    document.documentElement.style.setProperty('--navh', $('#nav').getBoundingClientRect().bottom + 'px');
+  }
+  function spy() {
+    var line = $('#nav').getBoundingClientRect().bottom + 60, cur2 = 'home';
+    SECS.forEach(function (id) { if ($('#' + id).getBoundingClientRect().top <= line) cur2 = id; });
+    $$('.menu button').forEach(function (b) {
+      var on = b.getAttribute('data-t') === cur2;
+      if (on && !b.classList.contains('on')) { b.classList.add('on'); }
+      if (!on) b.classList.remove('on');
+      if (on) {
+        var m = $('.menu');
+        m.scrollTo({ left: b.offsetLeft - m.clientWidth / 2 + b.clientWidth / 2, behavior: 'auto' });
+      }
+    });
+  }
+
+  function init() {
+    renderChips();
+    var today = isoToday(), start = 1;
+    DAYS.forEach(function (d) { if (d.iso === today) start = d.n; });
+    renderDay(start, false);
+
+    $('#shopflow').innerHTML = SHOPFLOW.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    buildChecklist({ root: '#todo-list', groups: TODO, key: 'shikoku-todo-v1', prefix: 't', count: '#todo-count', bar: '#todo-bar', reset: '#todo-reset', label: '完成' });
+    buildChecklist({ root: '#shop-list', groups: SHOP, key: 'shikoku-shop-v1', prefix: 's', count: '#shop-count', bar: '#shop-bar', reset: '#shop-reset', label: '已買' });
+    var pack = buildChecklist({ root: '#pack-list', groups: PACK, key: 'shikoku-pack-v1', prefix: 'p', count: '#pack-count', bar: '#pack-bar', reset: '#pack-reset', label: '已打包' });
+    var a = 0, b = 0, c = 0;
+    PACK.forEach(function (g) { g.items.forEach(function (i) { if (i.tag === 'new') b++; else if (i.tag === 'adj') a++; else c++; }); });
+    $('#pack-summary').textContent = '原清單保留 ' + c + ' 項，調整 ' + a + ' 項，新增 ' + b + ' 項。';
+    $$('#pack-filter button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $$('#pack-filter button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        pack.setFilter(btn.getAttribute('data-f'));
+      });
+    });
+    $$('.lseg button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = btn.getAttribute('data-p');
+        $$('.lseg button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        ['todo', 'shop', 'pack'].forEach(function (k) {
+          var el = $('#panel-' + k);
+          el.hidden = k !== p;
+          if (k === p) { el.classList.remove('dayp'); void el.offsetWidth; el.classList.add('dayp', 'pane'); }
+        });
+      });
+    });
+    renderLodging();
+
+    $$('.menu button').forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var el = $('#' + bt.getAttribute('data-t'));
+        if (el) el.scrollIntoView({ block: 'start' });
+      });
+    });
+    measure(); tick(); spy();
+    setInterval(tick, 30000);
+    window.addEventListener('resize', measure);
+    var tk = false;
+    window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; spy(); }); } }, { passive: true });
+  }
+  init();
+})();
+</script>
+</body>
+</html>
